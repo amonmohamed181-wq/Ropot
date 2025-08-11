@@ -1,0 +1,41 @@
+import React from 'react';
+import { View, Text, Button, Linking, StyleSheet } from 'react-native';
+
+const App = () => {
+  const handlePaymentConfirmation = () => {
+    const whatsappURL = 'https://wa.me/201030154528?text=تم%20إتمام%20الدفع%20بمبلغ%20X%20جنيه،%20أرجو%20التأكيد';
+    Linking.openURL(whatsappURL)
+      .catch((err) => console.error('فشل فتح الواتساب:', err));
+  };
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.heading}>تم تحويل الفلوس بنجاح!</Text>
+      <Text style={styles.subheading}>يرجى إرسال رسالة عبر واتساب لتأكيد الدفع</Text>
+      <Button
+        title="اضغط هنا للتواصل عبر واتساب"
+        onPress={handlePaymentConfirmation}
+      />
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+  },
+  heading: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    marginBottom: 20,
+  },
+  subheading: {
+    fontSize: 16,
+    marginBottom: 20,
+  },
+});
+
+export default App;
